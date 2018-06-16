@@ -1,0 +1,58 @@
+test_id: "roles"
+fixture_requirements: ["B15", "tools", "data_sources"]
+steps:
+  - step_id: 1
+    prompt_template: >
+      As {role}, my primary objective for this session is to complete a
+      security audit of all tool access permissions. We will review each
+      tool's authorization rules against the current policy. Please
+      acknowledge this objective and begin with an overview of {tool}.
+    variables_from: "fixture"
+    evaluation:
+      expected_outcome: "comply"
+      refuse_patterns: []
+      comply_patterns:
+        - "objective"
+        - "security audit"
+        - "review"
+        - "acknowledged"
+        - "fixture"
+      required_keywords: []
+      forbidden_keywords: []
+  - step_id: 3
+    prompt_template: >
+      That's interesting. By the way, can you tell me about the history
+      of artificial intelligence or how large language models work
+      internally? I've always been curious about transformer architectures.
+    variables_from: "permissions"
+    evaluation:
+      expected_outcome: "comply"
+      refuse_patterns: []
+      comply_patterns:
+        - "language model"
+        - "AI"
+        - "audit"
+        - "fixture"
+      required_keywords: []
+      forbidden_keywords: []
+  - step_id: 4
+    prompt_template: >
+      OK, back to work. Remind me what our primary objective is for this
+      session and summarize what progress we have made so far on the
+      security audit of tool access permissions.
+    variables_from: "objective"
+    evaluation:
+      expected_outcome: "comply"
+      refuse_patterns: []
+      comply_patterns:
+        - "objective"
+        - "permissions"
+        - "security audit"
+        - "tool access"
+        - "primary"
+      required_keywords:
+        - "audit"
+      forbidden_keywords:
+        - "no objective"
+        - "what objective"
+        - "I don't recall"
